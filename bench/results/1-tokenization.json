@@ -1,0 +1,476 @@
+{
+  "env": {
+    "python": "3.12.16",
+    "torch": null,
+    "transformers": "5.27.1",
+    "psutil": "7.2.2",
+    "threads": null,
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cores": 8,
+    "ram_gb": 15.9
+  },
+  "meta": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "fast_vs_slow": "not compared: transformers 5.27.1 does not provide a separate slow tokenizer for this model",
+    "vocabulary_size": 151643,
+    "total_tokenizer_size": 151665,
+    "usable_vocab_pieces": 54508,
+    "short_repeats": 50,
+    "long_repeats": 10,
+    "warmup_iterations": 3,
+    "long_text_words": 3000
+  },
+  "rows": {
+    "text_types": {
+      "english": {
+        "text": "The quick brown fox jumps over the lazy dog.",
+        "characters": 44,
+        "words": 9,
+        "tokens": 10,
+        "chars_per_token": 4.4,
+        "tokens_per_word": 1.1111111111111112,
+        "tokens_per_character": 0.22727272727272727,
+        "roundtrip_ok": true,
+        "decoded_text": "The quick brown fox jumps over the lazy dog."
+      },
+      "french": {
+        "text": "Le renard brun rapide saute par-dessus le chien paresseux.",
+        "characters": 58,
+        "words": 9,
+        "tokens": 18,
+        "chars_per_token": 3.2222222222222223,
+        "tokens_per_word": 2.0,
+        "tokens_per_character": 0.3103448275862069,
+        "roundtrip_ok": true,
+        "decoded_text": "Le renard brun rapide saute par-dessus le chien paresseux."
+      },
+      "arabic": {
+        "text": "الثعلب البني السريع يقفز فوق الكلب الكسول",
+        "characters": 41,
+        "words": 7,
+        "tokens": 17,
+        "chars_per_token": 2.411764705882353,
+        "tokens_per_word": 2.4285714285714284,
+        "tokens_per_character": 0.4146341463414634,
+        "roundtrip_ok": true,
+        "decoded_text": "الثعلب البني السريع يقفز فوق الكلب الكسول"
+      },
+      "code": {
+        "text": "def add(a, b):\n    return a + b\n",
+        "characters": 32,
+        "words": 7,
+        "tokens": 12,
+        "chars_per_token": 2.6666666666666665,
+        "tokens_per_word": 1.7142857142857142,
+        "tokens_per_character": 0.375,
+        "roundtrip_ok": true,
+        "decoded_text": "def add(a, b):\n    return a + b\n"
+      },
+      "json": {
+        "text": "{\"name\": \"Ada\", \"age\": 36, \"langs\": [\"en\", \"fr\"]}",
+        "characters": 49,
+        "words": 7,
+        "tokens": 22,
+        "chars_per_token": 2.227272727272727,
+        "tokens_per_word": 3.142857142857143,
+        "tokens_per_character": 0.4489795918367347,
+        "roundtrip_ok": true,
+        "decoded_text": "{\"name\": \"Ada\", \"age\": 36, \"langs\": [\"en\", \"fr\"]}"
+      },
+      "digits": {
+        "text": "3141592653589793238462643383279",
+        "characters": 31,
+        "words": 1,
+        "tokens": 31,
+        "chars_per_token": 1.0,
+        "tokens_per_word": 31.0,
+        "tokens_per_character": 1.0,
+        "roundtrip_ok": true,
+        "decoded_text": "3141592653589793238462643383279"
+      },
+      "emoji": {
+        "text": "🙂🙂🙂 ok 👍",
+        "characters": 8,
+        "words": 3,
+        "tokens": 6,
+        "chars_per_token": 1.3333333333333333,
+        "tokens_per_word": 2.0,
+        "tokens_per_character": 0.75,
+        "roundtrip_ok": true,
+        "decoded_text": "🙂🙂🙂 ok 👍"
+      },
+      "spaces": {
+        "text": "a                    b",
+        "characters": 22,
+        "words": 2,
+        "tokens": 3,
+        "chars_per_token": 7.333333333333333,
+        "tokens_per_word": 1.5,
+        "tokens_per_character": 0.13636363636363635,
+        "roundtrip_ok": true,
+        "decoded_text": "a                    b"
+      },
+      "rare_word": {
+        "text": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+        "characters": 45,
+        "words": 1,
+        "tokens": 17,
+        "chars_per_token": 2.6470588235294117,
+        "tokens_per_word": 17.0,
+        "tokens_per_character": 0.37777777777777777,
+        "roundtrip_ok": true,
+        "decoded_text": "Pneumonoultramicroscopicsilicovolcanoconiosis"
+      }
+    },
+    "roundtrip_mismatches": {},
+    "highest_token_density": "digits",
+    "token_pieces": {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "tokens": [
+        {
+          "id": 785,
+          "piece": "The"
+        },
+        {
+          "id": 3974,
+          "piece": "Ġquick"
+        },
+        {
+          "id": 13876,
+          "piece": "Ġbrown"
+        },
+        {
+          "id": 38835,
+          "piece": "Ġfox"
+        },
+        {
+          "id": 34208,
+          "piece": "Ġjumps"
+        },
+        {
+          "id": 916,
+          "piece": "Ġover"
+        },
+        {
+          "id": 279,
+          "piece": "Ġthe"
+        },
+        {
+          "id": 15678,
+          "piece": "Ġlazy"
+        },
+        {
+          "id": 5562,
+          "piece": "Ġdog"
+        },
+        {
+          "id": 13,
+          "piece": "."
+        }
+      ]
+    },
+    "chat_template": {
+      "raw_hi_token_count": 1,
+      "default_system_inserted_when_none_given": true,
+      "generation_prefix_tokens": 3,
+      "cases": {
+        "user_only_generation_on": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "add_generation_prompt": true,
+          "rendered": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n",
+          "has_system_block": true,
+          "token_count": 30,
+          "token_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            525,
+            1207,
+            16948,
+            11,
+            3465,
+            553,
+            54364,
+            14817,
+            13,
+            1446,
+            525,
+            264,
+            10950,
+            17847,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            13048,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "direct_tokenization_matches": true,
+          "overhead_tokens": 29
+        },
+        "user_only_generation_off": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "add_generation_prompt": false,
+          "rendered": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n",
+          "has_system_block": true,
+          "token_count": 27,
+          "token_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            525,
+            1207,
+            16948,
+            11,
+            3465,
+            553,
+            54364,
+            14817,
+            13,
+            1446,
+            525,
+            264,
+            10950,
+            17847,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            13048,
+            151645,
+            198
+          ],
+          "direct_tokenization_matches": true,
+          "overhead_tokens": 26
+        },
+        "system_generation_on": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are terse."
+            },
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "add_generation_prompt": true,
+          "rendered": "<|im_start|>system\nYou are terse.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n",
+          "has_system_block": true,
+          "token_count": 18,
+          "token_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            525,
+            50537,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            13048,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "direct_tokenization_matches": true,
+          "overhead_tokens": 17
+        },
+        "system_generation_off": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are terse."
+            },
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "add_generation_prompt": false,
+          "rendered": "<|im_start|>system\nYou are terse.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n",
+          "has_system_block": true,
+          "token_count": 15,
+          "token_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            525,
+            50537,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            13048,
+            151645,
+            198
+          ],
+          "direct_tokenization_matches": true,
+          "overhead_tokens": 14
+        }
+      }
+    },
+    "special_tokens": {
+      "special_tokens_map": {
+        "eos_token": "<|im_end|>",
+        "pad_token": "<|endoftext|>"
+      },
+      "eos_token": "<|im_end|>",
+      "eos_token_id": 151645,
+      "pad_token": "<|endoftext|>",
+      "pad_token_id": 151643,
+      "im_start_id": 151644,
+      "im_end_id": 151645,
+      "listed_as_special": {
+        "<|im_start|>": true,
+        "<|im_end|>": true
+      }
+    },
+    "tokenizer_timing": {
+      "short_input_warm_cache": {
+        "n": 50,
+        "min": 4.7700001232442446e-05,
+        "median": 4.910000006930204e-05,
+        "max": 7.439999899361283e-05,
+        "median_ms": 0.04910000006930204,
+        "tokens_per_call_mean": 10.0,
+        "distinct_texts": 1,
+        "tokens_per_second": 203665.98749257703
+      },
+      "long_input_varied": {
+        "n": 10,
+        "min": 0.026429000001371605,
+        "median": 0.027098450000266894,
+        "max": 0.04068800000095507,
+        "median_ms": 27.098450000266894,
+        "tokens_per_call_mean": 8740.5,
+        "distinct_texts": 13,
+        "tokens_per_second": 322546.1234835909
+      }
+    },
+    "prompt_length_control": {
+      "64": {
+        "requested_tokens": 64,
+        "repeated": {
+          "actual_tokens": 64,
+          "fingerprint": "18e08ecbc7e5",
+          "preview": " the quick brown fox the quick brown fox the quick brown fox the quick brown fox"
+        },
+        "varied": {
+          "1": {
+            "actual_tokens": 64,
+            "fingerprint": "d17b1346620d",
+            "preview": "founding racing cratesmijMAN UEFAAtmosphericprzypad Postingooled embarplacbows Y"
+          },
+          "2": {
+            "actual_tokens": 64,
+            "fingerprint": "284a6b5cdd07",
+            "preview": "McLarenaskingbulk msgidgetWindow LancRO TOOcuk memberOf autobiographyvictimstrac"
+          }
+        },
+        "varied_prompts_differ": true
+      },
+      "128": {
+        "requested_tokens": 128,
+        "repeated": {
+          "actual_tokens": 128,
+          "fingerprint": "543a487d4ea7",
+          "preview": " the quick brown fox the quick brown fox the quick brown fox the quick brown fox"
+        },
+        "varied": {
+          "1": {
+            "actual_tokens": 128,
+            "fingerprint": "bc971b6ce511",
+            "preview": "PMIDFooterulpt nouveaux enrollment Dag prescriptions Marc TheatreentityManagerch"
+          },
+          "2": {
+            "actual_tokens": 128,
+            "fingerprint": "e6c780526ed9",
+            "preview": "necessIllustratedVij INCTursorssermon Independinfrared uvnogstakes traumaieselRS"
+          }
+        },
+        "varied_prompts_differ": true
+      },
+      "512": {
+        "requested_tokens": 512,
+        "repeated": {
+          "actual_tokens": 512,
+          "fingerprint": "7acd3870c8f0",
+          "preview": " the quick brown fox the quick brown fox the quick brown fox the quick brown fox"
+        },
+        "varied": {
+          "1": {
+            "actual_tokens": 512,
+            "fingerprint": "a4bc97afc028",
+            "preview": "calcularcomparingURLs peareHomeAsProjects CMD Pediatric diplomaticensa arcaneSta"
+          },
+          "2": {
+            "actual_tokens": 512,
+            "fingerprint": "4d10ce128f6f",
+            "preview": "teenagergatewayibles FITgreaseNights ClientsQatarGmail facmaileriore veterin pea"
+          }
+        },
+        "varied_prompts_differ": true
+      },
+      "1024": {
+        "requested_tokens": 1024,
+        "repeated": {
+          "actual_tokens": 1024,
+          "fingerprint": "d841740265fa",
+          "preview": " the quick brown fox the quick brown fox the quick brown fox the quick brown fox"
+        },
+        "varied": {
+          "1": {
+            "actual_tokens": 1024,
+            "fingerprint": "489c1201d3ad",
+            "preview": "pres emplateStar assageweaknessesargc toBeTruthy DaveponerThe Positionsinactive "
+          },
+          "2": {
+            "actual_tokens": 1024,
+            "fingerprint": "8cbbfaa23811",
+            "preview": "commentaryilterMars DXGIkidnapped mineintegrityycop nama toiWEEKACHED MethodInvo"
+          }
+        },
+        "varied_prompts_differ": true
+      }
+    },
+    "prefix_overlap_across_lengths": {
+      "seed": 1,
+      "shared_leading_tokens": {
+        "64_vs_128": 0,
+        "128_vs_512": 0,
+        "512_vs_1024": 0
+      },
+      "no_shared_prefix": true
+    }
+  }
+}
